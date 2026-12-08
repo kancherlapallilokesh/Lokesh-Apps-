@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K. Lokesh – Resume · Android App Developer</title>
+<meta name="description" content="Resume of K. Lokesh, Android App Developer. 20 apps live on Google Play, built in Kotlin with Jetpack Compose and XML.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #141824;
+  --soft: #4a5163;
+  --muted: #6b7386;
+  --line: #e3e6ee;
+  --accent: #2f54eb;
+  --accent-soft: #eef2ff;
+  --side: #f5f7fb;
+  --display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: #dde1ea; color: var(--ink); font: 400 9.1pt/1.38 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+
+/* Screen toolbar (hidden when printing) */
+.bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 12px 16px; background: rgba(16,19,26,.92); backdrop-filter: blur(8px); }
+.bar a, .bar button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; font: 600 14px var(--body); border: 1px solid rgba(255,255,255,.14); background: transparent; color: #eef1f7; cursor: pointer; }
+.bar .main { background: #a8c7fa; color: #0b1a33; border-color: transparent; }
+.bar svg { width: 16px; height: 16px; }
+
+/* A4 sheet */
+.sheet { width: 210mm; min-height: 297mm; margin: 24px auto 40px; background: #fff; box-shadow: 0 20px 60px -20px rgba(16,19,26,.35); display: grid; grid-template-columns: 70mm 1fr; }
+.side { background: var(--side); padding: 10mm 6mm 8mm 8mm; border-right: 1px solid var(--line); }
+.main { padding: 10mm 9mm 8mm 8mm; }
+
+/* Header */
+.name { font: 800 22pt/1 var(--display); letter-spacing: -0.02em; margin: 0; }
+.role { font: 600 11.5pt var(--display); color: var(--accent); margin: 5px 0 0; }
+.summary { margin: 7px 0 0; color: var(--soft); }
+.highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 9px 0 0; }
+.highlights div { border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
+.highlights b { display: block; font: 800 12.5pt/1.1 var(--display); color: var(--accent); }
+.highlights span { font-size: 7.4pt; color: var(--muted); line-height: 1.25; display: block; }
+
+h2 { font: 700 9pt var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 12px 0 6px; padding-bottom: 3px; border-bottom: 1.5px solid var(--accent-soft); }
+.side h2 { margin-top: 12px; }
+.side h2:first-child { margin-top: 0; }
+
+/* Sidebar */
+.contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.contact li { display: flex; gap: 6px; align-items: flex-start; font-size: 8pt; white-space: nowrap; }
+.contact svg { width: 12px; height: 12px; flex-shrink: 0; margin-top: 2px; color: var(--accent); }
+.skill-g { margin-bottom: 6px; }
+.skill-g h3 { font: 700 8.2pt var(--body); margin: 0 0 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 3px; }
+.chips span { font-size: 7.6pt; padding: 1px 6px; border-radius: 6px; background: #fff; border: 1px solid var(--line); color: var(--soft); }
+.item { margin-bottom: 5px; }
+.item b { display: block; font-size: 8.4pt; }
+.item span { display: block; font-size: 8pt; color: var(--soft); }
+.item small { font-size: 7.6pt; color: var(--muted); }
+.plain { margin: 0; padding-left: 14px; font-size: 8pt; color: var(--soft); display: grid; gap: 2px; }
+
+/* Experience */
+.job { margin-bottom: 7px; break-inside: avoid; }
+.job-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.job-h b { font: 700 10pt var(--display); }
+.job-h small { font-size: 8.5pt; color: var(--muted); white-space: nowrap; font-weight: 600; }
+.org { color: var(--accent); font-weight: 600; font-size: 9.3pt; }
+.job ul { margin: 3px 0 0; padding-left: 14px; color: var(--soft); display: grid; gap: 1px; }
+
+/* Projects */
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; }
+.proj { border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; break-inside: avoid; }
+.proj-h { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.proj-h b { font: 700 9.2pt var(--display); }
+.proj-h em { font-style: normal; font-size: 7.6pt; font-weight: 700; color: #136b45; background: #e3f6ec; padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
+.proj p { margin: 2px 0 1px; font-size: 8pt; color: var(--soft); line-height: 1.32; }
+.proj small { font-size: 7.4pt; color: var(--muted); font-weight: 600; }
+.more { margin: 7px 0 0; font-size: 8pt; color: var(--muted); }
+.more a { color: var(--accent); font-weight: 600; }
+
+@media screen and (max-width: 860px) {
+  .sheet { width: auto; min-height: 0; margin: 0; grid-template-columns: 1fr; box-shadow: none; }
+  .side { border-right: 0; border-bottom: 1px solid var(--line); order: 2; padding: 22px; }
+  .main { padding: 22px; }
+  .projects, .highlights { grid-template-columns: 1fr 1fr; }
+  body { font-size: 11pt; }
+}
+
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .bar { display: none; }
+  .sheet { margin: 0; box-shadow: none; width: 210mm; height: 297mm; min-height: 0; overflow: hidden; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Resume actions">
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5 8 12l7 7"/></svg>Back to portfolio</a>
+  <a class="main" href="K-Lokesh-Android-Developer-Resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Download resume (ATS PDF)</a>
+  <a href="K-Lokesh-Resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>This design as PDF</a>
+  <button type="button" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Print</button>
+</nav>
+
+<article class="sheet">
+  <aside class="side">
+    <h2>Contact</h2>
+    <ul class="contact">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Guntur, Andhra Pradesh, India</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><a href="tel:+916281289228">+91 62812 89228</a></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:kancharlapallilokesh71@gmail.com">kancharlapallilokesh71@gmail.com</a></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><a href="https://lokeshapps.in">lokeshapps.in</a></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg><a href="https://www.linkedin.com/in/kancherlapallilokesh/">in/kancherlapallilokesh</a></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg><a href="https://github.com/kancherlapallilokesh">github/kancherlapallilokesh</a></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 9M13 20l4-9 4 9M14.5 17h5"/></svg>Telugu, English</li>
+    </ul>
+
+    <h2>Skills</h2>
+    <div class="skill-g"><h3>Languages</h3><div class="chips"><span>Kotlin</span><span>Java</span><span>XML</span><span>JavaScript</span><span>PHP</span></div></div>
+    <div class="skill-g"><h3>Android</h3><div class="chips"><span>Jetpack Compose</span><span>Android SDK</span><span>Material Design</span><span>Room</span><span>CameraX</span><span>Canvas</span><span>Notifications</span><span>Battery APIs</span></div></div>
+    <div class="skill-g"><h3>Backend &amp; Data</h3><div class="chips"><span>Firebase</span><span>REST APIs</span><span>JSON</span><span>Local databases</span></div></div>
+    <div class="skill-g"><h3>Release &amp; Monetization</h3><div class="chips"><span>Google Play Console</span><span>Google AdMob</span><span>Razorpay</span><span>Gradle</span><span>.aab release builds</span></div></div>
+    <div class="skill-g"><h3>AI &amp; Tools</h3><div class="chips"><span>Gemini</span><span>ChatGPT</span><span>Claude</span><span>Android Studio</span><span>Git / GitHub</span><span>VS Code</span><span>Godot</span></div></div>
+
+    <h2>Education</h2>
+    <div class="item"><b>B.Tech, Computer Science Engineering</b><span>PSCMR College of Engineering and Technology, Vijayawada</span><small>2022 – 2025 · CGPA 7.4</small></div>
+
+    <h2>Internships</h2>
+    <ul class="plain">
+      <li>Full Stack Development Intern · Blackbucks · 2025</li>
+      <li>Artificial Intelligence Intern · SkillDzire · 2024</li>
+      <li>Android Developer Intern · S.S. Solutions · 2023</li>
+    </ul>
+
+    <h2>Certifications</h2>
+    <ul class="plain">
+      <li>Android AI Course · AndroAI.io</li>
+      <li>Full Stack Python · Live Tech Software Training</li>
+      <li>AI Masterclass · Freedom with AI</li>
+      <li>Internet of Things for Engineers · NPTEL</li>
+    </ul>
+
+  </aside>
+
+  <section class="main">
+    <h1 class="name">K. Lokesh</h1>
+    <p class="role">Android App Developer · Kotlin · Jetpack Compose</p>
+    <p class="summary">Android App Developer with 2+ years of experience and 20 apps published on Google Play, built in Kotlin with Jetpack Compose and XML: utilities, document scanning, finance, health and games. I own the full cycle, from UI design and Firebase backend to AdMob monetization and Play Store release, and use AI-assisted workflows to ship faster.</p>
+
+    <div class="highlights">
+      <div><b>20</b><span>Apps on Google Play</span></div>
+      <div><b>2+</b><span>Years of experience</span></div>
+      <div><b>50+</b><span>Projects delivered</span></div>
+      <div><b>5.0★</b><span>Top Play Store rating</span></div>
+    </div>
+
+    <h2>Experience</h2>
+    <div class="job">
+      <div class="job-h"><b>Android App Developer</b><small>Jul 2026 – Present</small></div>
+      <div class="org">AndroAI Tech Pvt. Ltd.</div>
+      <ul>
+        <li>Developed 5+ native Android apps in Kotlin and XML for production use.</li>
+        <li>Built, tested and released apps on Google Play, including release builds and store listings.</li>
+        <li>Integrated REST APIs, Firebase and local databases into app features.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-h"><b>Founder &amp; Android Developer</b><small>Present</small></div>
+      <div class="org">Apps By Lokesh</div>
+      <ul>
+        <li>Build affordable Android apps for startups and small businesses, from requirements to Play Store release.</li>
+        <li>Published 20 apps on Google Play across utilities, finance, health, documents and games.</li>
+        <li>Run a weekly 2-hour live workshop (Telugu &amp; English) teaching beginners to build, monetize and publish Android apps with AI.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-h"><b>UI Designer &amp; Web Developer</b><small>Jun 2025 – Jun 2026</small></div>
+      <div class="org">SAB IT Services</div>
+      <ul>
+        <li>Designed clean, usable UI layouts and built responsive web apps with HTML, CSS and JavaScript.</li>
+        <li>Worked with the development team to turn designs into production screens.</li>
+      </ul>
+    </div>
+
+    <h2>Selected projects · Google Play</h2>
+    <div class="projects">
+      <div class="proj"><div class="proj-h"><b><a href="https://play.google.com/store/apps/details?id=com.ai.expenseflow">ExpenseFlow</a></b><em>5.0★</em></div><p>Expense tracker with categories, spending charts, reminders and dark mode.</p><small>Kotlin · Charts · AdMob</small></div>
+      <div class="proj"><div class="proj-h"><b><a href="https://play.google.com/store/apps/details?id=com.thermix.phoneheatdetector">Thermix</a></b><em>4.8★ · 100+</em></div><p>Monitors battery health, temperature, charging speed and CPU usage.</p><small>Kotlin · Battery API · AdMob</small></div>
+      <div class="proj"><div class="proj-h"><b><a href="https://play.google.com/store/apps/details?id=com.ryvoc.viguide">GTA VI Guide</a></b><em>500+</em></div><p>Unofficial fan guide: timeline, characters, locations and a launch tracker.</p><small>Jetpack Compose · Bookmarks</small></div>
+      <div class="proj"><div class="proj-h"><b><a href="https://play.google.com/store/apps/details?id=com.venky.womenmonthlycycle">Cycle Care</a></b><em>Privacy-first</em></div><p>Cycle tracker with predictions, fertile window, symptoms and reminders.</p><small>Kotlin · Room · Reminders</small></div>
+      <div class="proj"><div class="proj-h"><b><a href="https://play.google.com/store/apps/details?id=com.ryvoc.flipdocs">FlipDocs</a></b><em>Document tool</em></div><p>Scans documents to PDF, organises them and lets you read them like a book.</p><small>CameraX · PDF · Kotlin</small></div>
+      <div class="proj"><div class="proj-h"><b><a href="https://play.google.com/store/apps/details?id=com.insta.igdown">IG Down</a></b><em>Media</em></div><p>Reels, photos and stories downloader with quality picker and history.</p><small>Kotlin · AdMob · Media</small></div>
+      <div class="proj"><div class="proj-h"><b><a href="https://play.google.com/store/apps/details?id=com.shado.reflexgame">SHADO</a></b><em>Game</em></div><p>Reflex game: control the shadow, rotate the light and catch orbs fast.</p><small>Canvas · Game loop · Kotlin</small></div>
+      <div class="proj"><div class="proj-h"><b><a href="https://play.google.com/store/search?q=Bharat%20Yatra%20Jungle%20Adventure&amp;c=apps">Bharat Yatra</a></b><em>Game</em></div><p>Indian-themed jungle platformer: run, jump and collect laddus and coins.</p><small>Game · Kotlin · AdMob</small></div>
+    </div>
+    <p class="more">Web: <a href="https://medigridpharmaceuticals.com/">MedIGrid Pharmaceuticals</a> (HTML, CSS, JavaScript, PHP) · Full portfolio and all apps: <a href="https://lokeshapps.in">lokeshapps.in</a></p>
+  </section>
+</article>
+
+</body>
+</html>

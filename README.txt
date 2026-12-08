@@ -21,3 +21,9 @@ Connect your domain (lokeshapps.in)
 4. Wait 10 minutes to a few hours. Vercel adds free HTTPS automatically.
 
 To update the site later, replace index.html and redeploy.
+
+Resume
+- resume.html          : your resume as a web page (lokeshapps.in/resume.html)
+- K-Lokesh-Resume.pdf  : the downloadable PDF linked from the portfolio
+To update the PDF after editing resume.html, run this in PowerShell inside this folder:
+  & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD\K-Lokesh-Resume.pdf" "$PWD\resume.html"
