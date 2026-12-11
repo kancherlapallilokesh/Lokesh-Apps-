@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K. Lokesh – Android Developer</title>
-<meta name="description" content="K. Lokesh, Android App Developer. 20 Kotlin apps published on Google Play. Jetpack Compose, XML, Firebase, AdMob. Founder of Apps By Lokesh.">
-<meta property="og:title" content="K. Lokesh – Android App Developer">
-<meta property="og:description" content="20 apps live on Google Play. Kotlin, Jetpack Compose, Firebase. View projects and download resume.">
-<meta property="og:url" content="https://lokeshapps.in">
+<meta name="description" content="K. Lokesh, Android Developer. 20 apps published on Google Play. Kotlin, Java, Android SDK, MVVM, REST APIs, Firebase.">
+<meta property="og:title" content="K. Lokesh – Android Developer">
+<meta property="og:description" content="20 apps live on Google Play. Kotlin, Java, MVVM, Firebase. View projects and download resume.">
+<meta property="og:url" content="https://lokesh-apps.vercel.app">
 <meta name="theme-color" content="#080a10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,7 +46,8 @@ button { font: inherit; color: inherit; }
 
 /* Page layout */
 .page { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 24px 24px 40px; min-height: 100vh; display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: center; }
-.intro { display: flex; flex-direction: column; gap: 22px; }
+.intro { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.kotlin { white-space: pre-wrap; align-self: stretch; }
 .chip { display: inline-flex; align-self: flex-start; align-items: center; gap: 9px; padding: 7px 14px 7px 10px; border-radius: 999px; background: rgba(143,220,181,.1); border: 1px solid rgba(143,220,181,.25); color: var(--tone2); font: 500 13px var(--mono); }
 .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--tone2); animation: pulse 2s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(143,220,181,.6); } 70%,100% { box-shadow: 0 0 0 10px rgba(143,220,181,0); } }
@@ -259,16 +260,62 @@ h1 .grad { background: linear-gradient(100deg, var(--tone) 10%, var(--tone2) 90%
 .sec-h small { font: 500 13px var(--mono); color: var(--tone2); letter-spacing: .06em; text-transform: uppercase; }
 .sec-h h2 { font: 800 clamp(30px, 4vw, 44px)/1.05 var(--display); letter-spacing: -0.03em; margin: 8px 0 0; }
 .sec-h p { color: var(--muted); margin: 8px 0 0; max-width: 52ch; }
-.wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-.wcard { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 22px; background: rgba(18,22,33,.8); border: 1px solid var(--line); text-decoration: none; transition: transform .3s var(--ease), border-color .3s; backdrop-filter: blur(8px); }
-.wcard:hover { transform: translateY(-4px); border-color: rgba(168,199,250,.35); }
-.wcard-h { display: flex; align-items: center; gap: 12px; }
-.wcard-h i { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font: 800 18px var(--display); font-style: normal; color: #fff; flex-shrink: 0; }
-.wcard-h b { display: block; font: 700 17px var(--display); }
-.wcard-h span { font: 500 11.5px var(--mono); color: var(--tone2); }
-.wcard p { margin: 0; color: var(--muted); font-size: 14.5px; flex: 1; }
-.wcard .tags span { background: rgba(255,255,255,.06); color: #c9d0de; }
-.wcard .go-l { font-weight: 600; font-size: 14px; color: var(--tone); }
+.wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.pc { --a: #a8c7fa; position: relative; display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: rgba(18,22,33,.85); border: 1px solid var(--line); text-decoration: none; transition: transform .35s var(--ease), border-color .35s, box-shadow .35s; }
+.pc:hover, .pc:focus-visible { transform: translateY(-8px); border-color: var(--a); box-shadow: 0 28px 60px -30px var(--a); }
+.pc-top { position: relative; height: 310px; overflow: hidden; background: radial-gradient(90% 70% at 50% 105%, color-mix(in srgb, var(--a) 42%, transparent), transparent 70%); border-bottom: 1px solid var(--line); }
+.pc-badge { position: absolute; z-index: 3; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 7px; border-radius: 16px; background: rgba(10,13,22,.82); border: 1px solid var(--line); backdrop-filter: blur(10px); font: 700 13.5px var(--display); }
+.pc-badge img { width: 32px; height: 32px; border-radius: 10px; }
+.shot { position: absolute; width: 54%; aspect-ratio: 9 / 16.6; padding: 4px; border-radius: 20px; background: linear-gradient(160deg, #323849, #10131a 55%); box-shadow: 0 18px 34px -12px rgba(0,0,0,.8); transition: transform .5s var(--ease); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 16px; }
+.shot::after { content: ""; position: absolute; top: 9px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #05070b; }
+.shot-a { left: 9%; top: 72px; z-index: 2; transform: rotate(-6deg); }
+.shot-b { right: 4%; top: 92px; transform: rotate(7deg); }
+.pc:hover .shot-a { transform: translate(-7px, -10px) rotate(-10deg); }
+.pc:hover .shot-b { transform: translate(9px, -6px) rotate(11deg); }
+.shot-wide { left: 6%; top: 108px; width: 88%; aspect-ratio: 16 / 9; transform: rotate(-2deg); }
+.shot-wide::after { display: none; }
+.pc:hover .shot-wide { transform: rotate(0) scale(1.05); }
+.pc-body { display: flex; flex-direction: column; flex: 1; gap: 10px; padding: 18px 20px 20px; }
+.pc-body small { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tone2); }
+.pc-body h3 { margin: 0; font: 700 21px var(--display); letter-spacing: -0.02em; }
+.pc-body p { margin: 0; color: var(--muted); font-size: 14.5px; flex: 1; }
+.tags.dk span, .pc .tags span, .webcard .tags span { background: rgba(255,255,255,.06); color: #c9d0de; }
+.go-l { font-weight: 600; font-size: 14px; color: var(--tone); }
+.webcard { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 18px; padding: 20px 24px; border-radius: 26px; background: linear-gradient(100deg, rgba(29,138,99,.24), rgba(18,22,33,.85) 55%); border: 1px solid var(--line); text-decoration: none; transition: border-color .3s, transform .3s var(--ease); }
+.webcard:hover { transform: translateY(-4px); border-color: rgba(143,220,181,.45); }
+.webcard i { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font: 800 26px var(--display); font-style: normal; background: linear-gradient(135deg, #8fdcb5, #1d8a63); color: #fff; }
+.webcard div:first-of-type { flex: 1; min-width: 240px; }
+.webcard b { display: block; font: 700 19px var(--display); }
+.webcard p { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; }
+
+/* About */
+.me { display: grid; grid-template-columns: 360px 1fr; gap: 36px; align-items: start; padding: 32px; border-radius: 32px; background: rgba(18,22,33,.72); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+.me-photo { position: sticky; top: 24px; padding: 3px; border-radius: 28px; background: linear-gradient(160deg, var(--tone), var(--tone2) 45%, #7048e8); }
+.me-photo img { display: block; width: 100%; height: auto; border-radius: 25px; }
+.me small.kicker { font: 500 13px var(--mono); color: var(--tone2); letter-spacing: .1em; text-transform: uppercase; }
+.me h2 { margin: 8px 0 2px; font: 800 clamp(36px, 5vw, 54px)/1.05 var(--display); letter-spacing: -0.035em; }
+.me .role { margin: 0; color: var(--muted); font-size: 18px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0 14px; }
+.tiles div { padding: 16px 10px; text-align: center; border-radius: 18px; border: 1px solid var(--line); background: rgba(8,10,16,.5); }
+.tiles b { display: block; font: 800 22px var(--display); color: var(--tone); }
+.tiles span { font: 500 10.5px var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.story { padding: 20px 22px; border-radius: 20px; border: 1px solid var(--line); background: rgba(8,10,16,.5); }
+.story b.t { display: block; margin-bottom: 8px; font: 500 12px var(--mono); color: var(--tone2); letter-spacing: .08em; text-transform: uppercase; }
+.story p { margin: 0; color: #c3cad8; }
+.me h3 { margin: 24px 0 12px; font: 500 12px var(--mono); color: var(--tone2); letter-spacing: .1em; text-transform: uppercase; }
+.igrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.igrid a { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 18px; border: 1px solid var(--line); background: rgba(8,10,16,.5); text-decoration: none; transition: transform .25s var(--ease), border-color .25s; }
+.igrid a:hover { transform: translateY(-4px); border-color: var(--tone); }
+.igrid img { width: 48px; height: 48px; border-radius: 14px; margin-bottom: 6px; }
+.igrid b { font: 700 14px var(--display); }
+.igrid span { font-size: 12px; color: var(--muted); flex: 1; }
+.igrid em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--tone); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.links a { padding: 10px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); font-size: 14px; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.links a:hover { border-color: var(--tone); }
+@media (max-width: 960px) { .me { grid-template-columns: 1fr; padding: 22px; } .me-photo { position: static; max-width: 360px; width: 100%; margin: 0 auto; } }
+@media (max-width: 620px) { .tiles, .igrid { grid-template-columns: 1fr 1fr; } }
 .cv { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; padding: 32px; border-radius: 28px; background: linear-gradient(135deg, rgba(59,91,219,.22), rgba(29,138,99,.16)); border: 1px solid rgba(168,199,250,.2); }
 .cv h2 { font: 800 clamp(26px, 3.2vw, 36px)/1.1 var(--display); letter-spacing: -0.02em; margin: 6px 0 10px; }
 .cv p { color: #c3cad8; margin: 0 0 18px; }
@@ -276,12 +323,19 @@ h1 .grad { background: linear-gradient(100deg, var(--tone) 10%, var(--tone2) 90%
 .cv-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .cv-list li { display: flex; gap: 12px; align-items: baseline; padding: 12px 16px; border-radius: 14px; background: rgba(8,10,16,.45); border: 1px solid var(--line); font-size: 14.5px; }
 .cv-list b { font: 800 20px var(--display); color: var(--tone); min-width: 56px; }
-.socials { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 0 14px; }
-.socials a { font-size: 13px; color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); }
-.socials a:hover { color: var(--ink); }
 @media (max-width: 760px) { .cv { grid-template-columns: 1fr; padding: 24px; } }
 
-footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 13px; padding: 0 24px 28px; }
+footer { position: relative; z-index: 1; margin-top: 56px; border-top: 1px solid var(--line); background: rgba(6,8,13,.85); color: var(--muted); font-size: 14px; }
+.f-in { max-width: 1200px; margin: 0 auto; padding: 44px 24px 28px; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 32px; }
+.f-in h4 { margin: 0 0 14px; font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.f-in ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.f-in li a { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.f-in li a:hover { color: var(--tone); }
+.f-in li img { width: 24px; height: 24px; border-radius: 7px; }
+.f-brand b { display: block; font: 800 22px var(--display); color: var(--ink); margin-bottom: 8px; }
+.f-brand p { margin: 0; max-width: 40ch; }
+.f-end { max-width: 1200px; margin: 0 auto; padding: 18px 24px 28px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; }
+@media (max-width: 760px) { .f-in { grid-template-columns: 1fr 1fr; } .f-brand { grid-column: 1 / -1; } }
 
 @media (max-width: 960px) {
   .page { grid-template-columns: 1fr; gap: 64px; padding-top: 32px; }
@@ -308,15 +362,15 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
     <span class="chip"><i></i>Open to Android Developer roles</span>
     <div class="intro-id">
       <div class="pfp-wrap"><div class="avatar"><img src="" alt="K. Lokesh"><span>KL</span></div><span class="pfp-badge">Open to work</span></div>
-      <div><small>Hi, I'm</small><b>K. Lokesh</b><em>Android App Developer · Guntur, AP</em></div>
+      <div><small>Hi, I'm</small><b>K. Lokesh</b><em>Android Developer · Guntur, AP</em></div>
     </div>
     <h1>Android apps,<br><span class="grad">built and shipped.</span></h1>
-    <p class="lede">Android App Developer working in Kotlin, Jetpack Compose and XML. I have designed, built and published <b style="color:var(--ink)">20 apps on Google Play</b>, from the first screen to the Play Console release.</p>
+    <p class="lede">I build Android apps that reach real users, in Kotlin and Java. I have published <b style="color:var(--ink)">20 apps on Google Play</b>, from requirements and UI design to the Play Console release.</p>
     <pre class="kotlin" aria-label="Kotlin snippet"><span class="k">val</span> developer = <span class="f">Developer</span>(
   name = <span class="s">"K. Lokesh"</span>,
-  role = <span class="s">"Android App Developer"</span>,
-  stack = <span class="f">listOf</span>(<span class="s">"Kotlin"</span>, <span class="s">"XML"</span>, <span class="s">"Firebase"</span>),
-  experience = <span class="s">"2+ years"</span>,
+  role = <span class="s">"Android Developer"</span>,
+  stack = <span class="f">listOf</span>(<span class="s">"Kotlin"</span>, <span class="s">"Java"</span>, <span class="s">"MVVM"</span>, <span class="s">"Firebase"</span>),
+  experience = <span class="s">"1.5+ years"</span>,
   appsOnPlay = <span class="s">20</span>,
   projects = <span class="s">50</span> <span class="c">// and counting</span>
 )<span class="caret" id="caret"></span></pre>
@@ -326,7 +380,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
       <button class="btn" id="explore">Explore my phone</button>
     </div>
     <div class="stats">
-      <div><b data-count="2" data-plus>0</b><span>Years of experience</span></div>
+      <div><b>1.5+</b><span>Years of experience</span></div>
       <div><b data-count="20">0</b><span>Apps on Google Play</span></div>
       <div><b data-count="50" data-plus>0</b><span>Projects delivered</span></div>
       <div><b>2025</b><span>B.Tech, Computer Science</span></div>
@@ -361,10 +415,10 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
           <div class="l-time clock">9:41</div>
           <div class="avatar"><img src="" alt=""><span>KL</span></div>
           <div class="l-name">K. Lokesh</div>
-          <div class="l-role">Android App Developer</div>
+          <div class="l-role">Android Developer</div>
           <div class="notifs">
             <div class="notif"><div class="ni" style="background:#e3f6ec;color:#136b45">▶</div><div><b>Play Console · now</b>20 apps live on Google Play</div></div>
-            <div class="notif"><div class="ni" style="background:#e8edff;color:#2f54eb">AL</div><div><b>Apps By Lokesh · 2m</b>New app project inquiry</div></div>
+            <div class="notif"><div class="ni" style="background:#e8edff;color:#2f54eb">KL</div><div><b>Portfolio · 2m</b>Open to Android Developer roles</div></div>
           </div>
           <div class="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 14 6-6 6 6"/></svg>Swipe up to unlock</div>
         </div>
@@ -372,7 +426,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
         <div class="layer" id="home">
           <button class="widget" data-launch="about">
             <div class="avatar"><img src="" alt=""><span>KL</span></div>
-            <div><b>K. Lokesh</b><small>Android App Developer · Kotlin</small><span class="w-live">Open to work</span></div>
+            <div><b>K. Lokesh</b><small>Android Developer · Kotlin</small><span class="w-live">Open to work</span></div>
           </button>
           <div class="glance">
             <div class="gl"><b>20</b>Apps on Google Play</div>
@@ -382,11 +436,11 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
           <div class="feat">
             <div class="feat-h"><span>▶ Live on Google Play</span><button data-launch="projects" style="background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline">See all 20 →</button></div>
             <div class="feat-row">
-              <button class="feat-app" data-launch="cycle"><i style="background:linear-gradient(135deg,#ff8fab,#c2416a)">♥</i><span><b>Cycle Care</b><small>Cycle tracker</small></span></button>
-              <button class="feat-app" data-launch="expense"><i style="background:linear-gradient(135deg,#7c9bff,#2f54eb)">₹</i><span><b>ExpenseFlow</b><small>Money tracker</small></span></button>
+              <button class="feat-app" data-launch="cycle"><img src="assets/icons/cycle.webp" alt="" width="34" height="34" style="border-radius:11px"><span><b>Cycle Care</b><small>Cycle tracker</small></span></button>
+              <button class="feat-app" data-launch="expense"><img src="assets/icons/expense.webp" alt="" width="34" height="34" style="border-radius:11px"><span><b>ExpenseFlow</b><small>Money tracker</small></span></button>
             </div>
           </div>
-          <div class="marq" aria-label="Skills"><div class="marq-in"><span>Kotlin</span><span>Jetpack Compose</span><span>XML</span><span>Firebase</span><span>REST APIs</span><span>Room</span><span>Play Console</span><span>AdMob</span><span>Kotlin</span><span>Jetpack Compose</span><span>XML</span><span>Firebase</span><span>REST APIs</span><span>Room</span><span>Play Console</span><span>AdMob</span></div></div>
+          <div class="marq" aria-label="Skills"><div class="marq-in"><span>Kotlin</span><span>Java</span><span>Android SDK</span><span>MVVM</span><span>Firebase</span><span>REST APIs</span><span>SQLite</span><span>Play Console</span><span>Kotlin</span><span>Java</span><span>Android SDK</span><span>MVVM</span><span>Firebase</span><span>REST APIs</span><span>SQLite</span><span>Play Console</span></div></div>
           <div class="dock" id="dock"></div>
         </div>
 
@@ -404,9 +458,43 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
 
 <section class="sec" id="projects" aria-labelledby="projects-h">
   <div class="sec-h">
-    <div><small>Selected work</small><h2 id="projects-h">Apps I've built and shipped</h2><p>20 apps live on Google Play, built in Kotlin. Here are some of them, plus a live client website. Tap any card to open it.</p></div>
+    <div><small>Selected work</small><h2 id="projects-h">Apps I've built and shipped</h2><p>20 apps live on Google Play, built in Kotlin and Java. Here are some of them, plus a healthcare web platform. Tap any card to open it.</p></div>
   </div>
   <div class="wgrid" id="wgrid"></div>
+  <a class="webcard" href="https://medigridpharmaceuticals.com/" target="_blank" rel="noopener">
+    <i aria-hidden="true">+</i>
+    <div><b>MediGrid · Healthcare Platform</b><p>Patient and doctor dashboards, appointment booking and consultation workflows.</p></div>
+    <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span></div>
+    <span class="go-l">Visit website ↗</span>
+  </a>
+</section>
+
+<section class="sec" id="about-me" aria-labelledby="me-h">
+  <div class="me">
+    <div class="me-photo"><img src="assets/photo.webp" alt="K. Lokesh" width="720" height="838" loading="lazy"></div>
+    <div>
+      <small class="kicker">About me</small>
+      <h2 id="me-h">K. Lokesh</h2>
+      <p class="role">Android Developer · Guntur, Andhra Pradesh</p>
+      <div class="tiles">
+        <div><b>1.5+</b><span>Years experience</span></div>
+        <div><b>20</b><span>Play Store apps</span></div>
+        <div><b>Kotlin</b><span>Java &amp; XML</span></div>
+        <div><b>B.Tech</b><span>CSE · 2025</span></div>
+      </div>
+      <div class="story">
+        <b class="t">From UI design to Android development</b>
+        <p>Android App Developer at <strong>AndroAI Tech Pvt. Ltd.</strong> I started as a UI Designer and Web Developer at SAB IT Services, so I think about both how an app is built and how it feels to use. I take apps from requirements and UI design through development, testing and release on Google Play, with MVVM, REST APIs, Firebase, SQLite and Material Design.</p>
+      </div>
+      <h3>Apps I've built · tap to open on Google Play</h3>
+      <div class="igrid" id="igrid"></div>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/kancherlapallilokesh/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/kancherlapallilokesh" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:kancharlapallilokesh71@gmail.com">kancharlapallilokesh71@gmail.com</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="sec" id="resume" aria-labelledby="resume-h">
@@ -414,7 +502,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
     <div>
       <small>Resume</small>
       <h2 id="resume-h">Hiring for an Android role?</h2>
-      <p>Download my ATS-friendly resume: experience at AndroAI Tech, Apps By Lokesh and SAB IT Services, technical skills, projects, education and certifications. A designed one-page version is also available.</p>
+      <p>Download my ATS-friendly resume: experience at AndroAI Tech and SAB IT Services, technical skills, projects, education and certifications. A designed one-page version is also available.</p>
       <div class="actions">
         <a class="btn btn-main" href="K-Lokesh-Android-Developer-Resume.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Download resume (PDF)</a>
         <a class="btn" href="K-Lokesh-Resume.pdf" download>Designed one-page PDF</a>
@@ -423,7 +511,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
       </div>
     </div>
     <ul class="cv-list">
-      <li><b>2+</b>Years building Android and UI products</li>
+      <li><b>1.5+</b>Years building Android and UI products</li>
       <li><b>20</b>Apps published on Google Play</li>
       <li><b>5.0★</b>ExpenseFlow rating · Thermix 4.8★</li>
       <li><b>B.Tech</b>Computer Science, PSCMR College · 2025</li>
@@ -431,14 +519,20 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
   </div>
 </section>
 
-<div class="socials" aria-label="Profiles">
-  <a href="https://www.linkedin.com/in/kancherlapallilokesh/" target="_blank" rel="noopener">LinkedIn</a>
-  <a href="https://github.com/kancherlapallilokesh" target="_blank" rel="noopener">GitHub</a>
-  <a href="https://www.youtube.com/@apps_by_lokesh" target="_blank" rel="noopener">YouTube</a>
-  <a href="https://www.instagram.com/apps_by_lokesh/" target="_blank" rel="noopener">Instagram</a>
-  <a href="https://appsbylokesh.vercel.app" target="_blank" rel="noopener">Apps By Lokesh</a>
-</div>
-<footer>© 2026 K. Lokesh · Guntur, Andhra Pradesh · <a href="https://lokeshapps.in" target="_blank" rel="noopener">lokeshapps.in</a></footer>
+<footer>
+  <div class="f-in">
+    <div class="f-brand"><b>K. Lokesh</b><p>Android Developer building native apps in Kotlin and Java and publishing them on Google Play.</p></div>
+    <div><h4>My apps</h4><ul id="fapps"></ul></div>
+    <div><h4>Connect</h4><ul>
+      <li><a href="mailto:kancharlapallilokesh71@gmail.com">Email me</a></li>
+      <li><a href="tel:+916281289228">+91 6281289228</a></li>
+      <li><a href="https://www.linkedin.com/in/kancherlapallilokesh/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/kancherlapallilokesh" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="resume.html">Resume</a></li>
+    </ul></div>
+  </div>
+  <div class="f-end"><span>© 2026 K. Lokesh</span><span>Guntur, Andhra Pradesh, India</span></div>
+</footer>
 
 <script>
 (function () {
@@ -471,12 +565,11 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
 
   var APPS = [
     { id: 'about', name: 'About', icon: 'user', bg: 'linear-gradient(135deg,#a8c7fa,#6f8ff0)', fg: '#0b1a33', top: '#e8edff' },
-    { id: 'cycle', name: 'Cycle Care', icon: 'cycle', bg: 'linear-gradient(135deg,#ff8fab,#c2416a)', fg: '#fff', top: '#fde3ea' },
-    { id: 'expense', name: 'ExpenseFlow', icon: 'wallet', bg: 'linear-gradient(135deg,#7c9bff,#2f54eb)', fg: '#fff', top: '#e3e9ff' },
-    { id: 'medigrid', name: 'MedIGrid', icon: 'med', bg: 'linear-gradient(135deg,#8fdcb5,#1d8a63)', fg: '#fff', top: '#e3f6ec' },
+    { id: 'cycle', name: 'Cycle Care', icon: 'cycle', img: 'cycle', bg: 'linear-gradient(135deg,#ff8fab,#c2416a)', fg: '#fff', top: '#fde3ea' },
+    { id: 'expense', name: 'ExpenseFlow', icon: 'wallet', img: 'expense', bg: 'linear-gradient(135deg,#7c9bff,#2f54eb)', fg: '#fff', top: '#e3e9ff' },
+    { id: 'medigrid', name: 'MediGrid', icon: 'med', bg: 'linear-gradient(135deg,#8fdcb5,#1d8a63)', fg: '#fff', top: '#e3f6ec' },
     { id: 'work', name: 'Experience', icon: 'brief', bg: 'linear-gradient(135deg,#ffd27a,#e8890c)', fg: '#3a2200', top: '#fff1d6' },
     { id: 'skills', name: 'Skills', icon: 'code', bg: 'linear-gradient(135deg,#c9b6ff,#7048e8)', fg: '#fff', top: '#efe9ff' },
-    { id: 'hire', name: 'Hire Me', icon: 'rocket', bg: 'linear-gradient(135deg,#2b2f3a,#10131a)', fg: '#8fdcb5', top: '#e9ecf3' },
     { id: 'certs', name: 'Learning', icon: 'cert', bg: 'linear-gradient(135deg,#9ee6f2,#1597b0)', fg: '#06323b', top: '#dff6fa' }
   ];
   var DOCK = [
@@ -490,44 +583,57 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
   META.contact = DOCK[0];
 
   function iconBtn(a, i) {
-    return '<button class="app-ic" data-launch="' + (a.alias || a.id) + '" style="animation-delay:' + (i * 45) + 'ms"><span class="ico" style="background:' + a.bg + '">' + svg(a.icon, a.fg) + '</span><span>' + a.name + '</span></button>';
+    return '<button class="app-ic" data-launch="' + (a.alias || a.id) + '" style="animation-delay:' + (i * 45) + 'ms"><span class="ico" style="background:' + a.bg + '">' + (a.img ? '<img src="assets/icons/' + a.img + '.webp" alt="" style="width:100%;height:100%;border-radius:inherit">' : svg(a.icon, a.fg)) + '</span><span>' + a.name + '</span></button>';
   }
   document.getElementById('apps').innerHTML = APPS.map(iconBtn).join('');
   document.getElementById('dock').innerHTML = DOCK.map(function (a, i) { return iconBtn(a, i + APPS.length); }).join('');
 
   var PLAY = 'https://play.google.com/store/apps/details?id=';
   var PROJECTS = [
-    { n: 'ExpenseFlow', m: '5.0★ rating', d: 'Track expenses, analyze spending with charts and manage your money.', t: ['Kotlin', 'Charts', 'AdMob'], u: PLAY + 'com.ai.expenseflow', c: 'linear-gradient(135deg,#7c9bff,#2f54eb)', l: '₹', v: 'expense' },
-    { n: 'Thermix', m: '4.8★ · 100+ downloads', d: 'Monitor battery health, temperature, charging speed and CPU usage.', t: ['Kotlin', 'Battery API', 'AdMob'], u: PLAY + 'com.thermix.phoneheatdetector', c: 'linear-gradient(135deg,#ff9a6b,#d9480f)', l: '°' },
-    { n: 'GTA VI Guide', m: '500+ downloads', d: 'Unofficial fan guide with timeline, characters, locations and a launch tracker.', t: ['Jetpack Compose', 'Guides', 'Bookmarks'], u: PLAY + 'com.ryvoc.viguide', c: 'linear-gradient(135deg,#f783ac,#7048e8)', l: 'VI' },
-    { n: 'Cycle Care', m: 'Privacy-first', d: 'Track periods, cycles, fertile window, symptoms and reminders.', t: ['Kotlin', 'Room', 'Reminders'], u: PLAY + 'com.venky.womenmonthlycycle', c: 'linear-gradient(135deg,#ff8fab,#c2416a)', l: '♥', v: 'cycle' },
-    { n: 'FlipDocs', m: 'Document tool', d: 'Scan documents to PDF, organise them and read them like a book.', t: ['CameraX', 'PDF', 'Kotlin'], u: PLAY + 'com.ryvoc.flipdocs', c: 'linear-gradient(135deg,#74c0fc,#1971c2)', l: 'F' },
-    { n: 'IG Down', m: 'Media downloader', d: 'Reels, photos and stories downloader with quality picker and download history.', t: ['Kotlin', 'AdMob', 'Media'], u: PLAY + 'com.insta.igdown', c: 'linear-gradient(135deg,#ffa94d,#e64980)', l: '↓' },
-    { n: 'SHADO', m: 'Reflex game', d: 'Control the shadow, rotate the light and catch orbs fast.', t: ['Game', 'Canvas', 'Kotlin'], u: PLAY + 'com.shado.reflexgame', c: 'linear-gradient(135deg,#495057,#10131a)', l: 'S' },
-    { n: 'Bharat Yatra', m: 'Platformer game', d: 'An Indian-themed jungle platformer: run, jump and collect laddus and coins.', t: ['Game', 'Kotlin', 'AdMob'], u: 'https://play.google.com/store/search?q=Bharat%20Yatra%20Jungle%20Adventure&c=apps', c: 'linear-gradient(135deg,#8ce99a,#2b8a3e)', l: 'B' },
-    { n: 'MedIGrid', m: 'Client website', d: 'Pharmaceutical website with patient and doctor dashboards and appointment flows.', t: ['HTML', 'CSS', 'JavaScript', 'PHP'], u: 'https://medigridpharmaceuticals.com/', c: 'linear-gradient(135deg,#8fdcb5,#1d8a63)', l: '+', v: 'medigrid', web: 1 }
+    { n: 'IG Down', k: 'igdown', sh: ['ig1', 'ig2'], a: '#e64980', m: '10+ downloads', s: 'Reels & video downloader', d: 'Download public Reels, videos, photos and MP3 audio from a link.', t: ['Kotlin', 'SQLite', 'AdMob'], u: PLAY + 'com.insta.igdown' },
+    { n: 'ExpenseFlow', k: 'expense', sh: ['ex1', 'ex2'], a: '#4c6ef5', m: '5.0★ rating', s: 'Money tracker · 5.0★', d: 'Track expenses, analyze spending with charts and manage your money.', t: ['Kotlin', 'Charts', 'AdMob'], u: PLAY + 'com.ai.expenseflow', v: 'expense' },
+    { n: 'Cycle Care', k: 'cycle', sh: ['cy1', 'cy2'], a: '#f06595', m: 'Privacy-first', s: 'Period & cycle tracker', d: 'Cycle tracking, period predictions, symptom logging and reminder notifications.', t: ['Kotlin', 'Firebase', 'Material Design'], u: PLAY + 'com.venky.womenmonthlycycle', v: 'cycle' },
+    { n: 'Thermix', k: 'thermix', sh: ['th1', 'th2'], a: '#ff6b35', m: '4.8★ · 100+', s: 'Mobile heat monitor · 4.8★', d: 'Monitor battery health, temperature, charging speed and CPU usage.', t: ['Kotlin', 'Battery API', 'AdMob'], u: PLAY + 'com.thermix.phoneheatdetector' },
+    { n: 'Bharat Yatra', k: 'bharat', sh: ['bharat1'], a: '#40c057', m: 'New game', s: 'Jungle adventure game', d: 'An Indian-themed jungle platformer: run, jump and collect laddus and coins.', t: ['Game', 'Kotlin', 'AdMob'], u: 'https://play.google.com/store/search?q=Bharat%20Yatra%20Jungle%20Adventure&c=apps' },
+    { n: 'GTA VI Guide', k: 'gta', sh: ['gta1', 'gta2'], a: '#be4bdb', m: '500+ downloads', s: 'Unofficial fan guide · 500+', d: 'Unofficial fan guide with timeline, characters, locations and a launch tracker.', t: ['Jetpack Compose', 'Guides', 'Bookmarks'], u: PLAY + 'com.ryvoc.viguide' },
+    { n: 'FlipDocs', k: 'flipdocs', sh: ['fd1', 'fd2'], a: '#748ffc', m: 'Document tool', s: 'PDF document scanner', d: 'Scan documents to PDF, organise them and read them like a book.', t: ['CameraX', 'PDF', 'Kotlin'], u: PLAY + 'com.ryvoc.flipdocs' },
+    { n: 'SHADO', k: 'shado', sh: ['sh1', 'sh2'], a: '#9775fa', m: 'Reflex game', s: 'Shadow light reflex game', d: 'Control the shadow, rotate the light and catch orbs fast.', t: ['Game', 'Canvas', 'Kotlin'], u: PLAY + 'com.shado.reflexgame' }
   ];
+  var WEB = { n: 'MediGrid', m: 'Healthcare platform', d: 'Patient and doctor dashboards, appointment booking and consultation workflows.', t: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'], u: 'https://medigridpharmaceuticals.com/', c: 'linear-gradient(135deg,#8fdcb5,#1d8a63)', l: '+', v: 'medigrid' };
   function tagsHtml(a) { return '<div class="tags">' + a.map(function (s) { return '<span>' + s + '</span>'; }).join('') + '</div>'; }
+  function icon(p) { return 'assets/icons/' + p.k + '.webp'; }
+  function ext(p) { return 'href="' + p.u + '" target="_blank" rel="noopener"'; }
   document.getElementById('wgrid').innerHTML = PROJECTS.map(function (p) {
-    return '<a class="wcard" href="' + p.u + '" target="_blank" rel="noopener"><div class="wcard-h"><i style="background:' + p.c + '">' + p.l + '</i><div><b>' + p.n + '</b><span>' + p.m + '</span></div></div><p>' + p.d + '</p>' + tagsHtml(p.t) + '<span class="go-l">' + (p.web ? 'Visit website ↗' : 'View on Google Play ↗') + '</span></a>';
+    var shots = p.sh.map(function (f, i) {
+      var cls = p.sh.length === 1 ? 'shot-wide' : (i ? 'shot-b' : 'shot-a');
+      return '<span class="shot ' + cls + '"><img src="assets/screens/' + f + '.webp" alt="' + p.n + ' screenshot ' + (i + 1) + '" loading="lazy"></span>';
+    }).join('');
+    return '<a class="pc" style="--a:' + p.a + '" ' + ext(p) + '><div class="pc-top"><span class="pc-badge"><img src="' + icon(p) + '" alt="">' + p.n + '</span>' + shots + '</div>' +
+      '<div class="pc-body"><small>On Google Play · ' + p.m + '</small><h3>' + p.n + '</h3><p>' + p.d + '</p>' + tagsHtml(p.t) + '<span class="go-l">View on Google Play ↗</span></div></a>';
+  }).join('');
+  document.getElementById('igrid').innerHTML = PROJECTS.map(function (p) {
+    return '<a ' + ext(p) + '><img src="' + icon(p) + '" alt="" loading="lazy"><b>' + p.n + '</b><span>' + p.s + '</span><em>Google Play ↗</em></a>';
+  }).join('');
+  document.getElementById('fapps').innerHTML = PROJECTS.slice(0, 5).map(function (p) {
+    return '<li><a ' + ext(p) + '><img src="' + icon(p) + '" alt="" loading="lazy">' + p.n + '</a></li>';
   }).join('');
 
   var verified = '<span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4 10-10"/></svg>Live on Google Play</span>';
 
   var VIEWS = {
     about: function () { return '' +
-      '<div class="card" style="display:flex;gap:14px;align-items:center"><div class="avatar" style="width:70px;height:70px;--fs:24px"><img src="" alt=""><span>KL</span></div><div><h4 style="font-size:19px;margin:0">K. Lokesh</h4><p>Android App Developer</p><p style="font-size:12px">Guntur, Andhra Pradesh</p></div></div>' +
-      '<div class="card"><h4>Hello!</h4><p>I build native Android apps in Kotlin and XML, and I enjoy taking an app all the way from UI design to a live Google Play release. I currently work at AndroAI Tech and run Apps By Lokesh, building apps for startups and small businesses.</p></div>' +
+      '<div class="card" style="display:flex;gap:14px;align-items:center"><div class="avatar" style="width:70px;height:70px;--fs:24px"><img src="" alt=""><span>KL</span></div><div><h4 style="font-size:19px;margin:0">K. Lokesh</h4><p>Android Developer</p><p style="font-size:12px">Guntur, Andhra Pradesh</p></div></div>' +
+      '<div class="card"><h4>Hello!</h4><p>I build Android apps that reach real users. I currently work as an Android App Developer at AndroAI Tech, and I bring a designer\'s eye from my year as a UI Designer and Web Developer, so I think about both how an app is built and how it feels to use.</p></div>' +
       '<div class="lbl">At a glance</div>' +
-      '<div class="glance" style="margin:0 0 12px"><div class="card" style="margin:0"><b style="font:800 26px var(--display)">2+</b><p>Years of experience</p></div><div class="card" style="margin:0"><b style="font:800 26px var(--display)">50+</b><p>Projects delivered</p></div></div>' +
-      '<div class="card"><h4>Education</h4><p>B.Tech in Computer Science Engineering and Technology<br>PSCMR College of Engineering and Technology, Vijayawada</p><p style="margin-top:6px;font:500 11.5px var(--mono)">2022 – 2025 · CGPA 7.4</p></div>';
+      '<div class="glance" style="margin:0 0 12px"><div class="card" style="margin:0"><b style="font:800 26px var(--display)">1.5+</b><p>Years of experience</p></div><div class="card" style="margin:0"><b style="font:800 26px var(--display)">50+</b><p>Projects delivered</p></div></div>' +
+      '<div class="card"><h4>Education</h4><p>B.Tech in Computer Science and Engineering<br>PSCMR College of Engineering and Technology, Vijayawada</p><p style="margin-top:6px;font:500 11.5px var(--mono)">2022 – 2025 · CGPA 7.4/10</p></div>';
     },
     cycle: function () { return '' +
       '<div class="hero-app" style="background:linear-gradient(150deg,#e2577a,#9c2a50)"><h3>Cycle Care</h3><p>Women\'s cycle tracker</p><div class="ring" id="ring"><div><span><b id="cday">Day 18</b><small>of 28-day cycle</small></span></div></div></div>' +
       '<div class="card"><h4>How are you feeling?</h4><p style="margin-bottom:10px">Tap to log symptoms</p><div class="sym" id="sym"><button>Cramps</button><button class="on">Low energy</button><button>Headache</button><button>Mood swings</button><button>Bloating</button></div></div>' +
       '<div class="card"><h4>Prediction</h4><p style="margin-bottom:10px">Next period expected in 10 days</p><div class="days"><i class="f">M</i><i class="f">T</i><i>W</i><i>T</i><i class="p">F</i><i class="p">S</i><i class="p">S</i></div></div>' +
       '<a class="btn btn-main" href="https://play.google.com/store/apps/details?id=com.venky.womenmonthlycycle" target="_blank" rel="noopener" style="width:100%;justify-content:center;border:0;margin-bottom:12px">Get it on Google Play</a>' +
-      '<div class="card">' + verified + '<h4 style="margin-top:12px">About this project</h4><ul class="ul"><li>Period tracking and cycle predictions</li><li>Symptom tracking</li><li>Personalized reminders and notifications</li><li>Clean, intuitive Material Design UI</li></ul><div class="lbl">Built with</div><div class="tags"><span>Kotlin</span><span>XML</span><span>Android Studio</span><span>Material Design</span></div></div>';
+      '<div class="card">' + verified + '<h4 style="margin-top:12px">About this project</h4><ul class="ul"><li>Period tracking and cycle predictions</li><li>Symptom logging</li><li>Personalized reminders and notifications</li><li>Clean, intuitive Material Design UI</li></ul><div class="lbl">Built with</div><div class="tags"><span>Kotlin</span><span>XML</span><span>Android SDK</span><span>Firebase</span><span>Material Design</span></div></div>';
     },
     expense: function () { return '' +
       '<div class="hero-app" style="background:linear-gradient(150deg,#2f54eb,#14246e)"><p>Balance · this month</p><div class="bal"><b id="bal">₹0</b></div><p>Income ₹40,000 · Spent ₹15,140</p></div>' +
@@ -544,56 +650,51 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
       '<div class="card">' + verified + '<h4 style="margin-top:12px">About this project</h4><ul class="ul"><li>Daily income and expense management</li><li>Expense categories and transaction tracking</li><li>Spending analytics dashboards and insights</li><li>Reminders and dark mode</li></ul><div class="lbl">Built with</div><div class="tags"><span>Kotlin</span><span>XML</span><span>Android Studio</span><span>Material Design</span></div></div>';
     },
     medigrid: function () { return '' +
-      '<div class="hero-app" style="background:linear-gradient(150deg,#1d8a63,#0b4a35)"><h3>MedIGrid</h3><p>Reality in Medicine · Medigrid Pharmaceutical</p></div>' +
+      '<div class="hero-app" style="background:linear-gradient(150deg,#1d8a63,#0b4a35)"><h3>MediGrid</h3><p>Reality in Medicine · Medigrid Pharmaceutical</p></div>' +
       '<a class="btn btn-main" href="https://medigridpharmaceuticals.com/" target="_blank" rel="noopener" style="width:100%;justify-content:center;border:0;margin-bottom:12px;background:#1d8a63;color:#fff">Visit live website</a>' +
       '<div class="lbl">Upcoming appointments</div>' +
       '<div class="card appt"><div class="dt">24<small>NOV</small></div><div><h4 style="margin:0">General Consultation</h4><p>Dr. Ravi · 10:30 AM</p></div></div>' +
       '<div class="card appt"><div class="dt">27<small>NOV</small></div><div><h4 style="margin:0">Follow-up Visit</h4><p>Dr. Priya · 4:00 PM</p></div></div>' +
-      '<div class="card"><span class="badge">Live at medigridpharmaceuticals.com</span><h4 style="margin-top:12px">About this project</h4><ul class="ul"><li>Responsive patient and doctor dashboards</li><li>Appointment booking and consultation flows</li><li>Improved accessibility and usability</li></ul><div class="lbl">Built with</div><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span></div></div>' +
+      '<div class="card"><span class="badge">Live at medigridpharmaceuticals.com</span><h4 style="margin-top:12px">About this project</h4><ul class="ul"><li>Responsive patient and doctor dashboards</li><li>Appointment booking and consultation flows</li><li>Responsive layout across devices</li></ul><div class="lbl">Built with</div><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span></div></div>' +
       '<p style="font-size:11.5px;color:#6b7386;text-align:center">Doctor names and dates are sample data.</p>';
     },
     projects: function () {
-      return '<div class="hero-app" style="background:linear-gradient(150deg,#e8890c,#7a3d00)"><h3>20 apps</h3><p>Live on Google Play · built in Kotlin</p></div>' +
-        PROJECTS.map(function (p) {
+      return '<div class="hero-app" style="background:linear-gradient(150deg,#e8890c,#7a3d00)"><h3>20 apps</h3><p>Live on Google Play · built in Kotlin and Java</p></div>' +
+        PROJECTS.concat(WEB).map(function (p) {
           var open = p.v ? '<button class="cp" data-launch="' + p.v + '">Demo</button>' : '';
-          return '<div class="card"><div class="c-row"><span class="ti" style="background:' + p.c + ';color:#fff;font:800 16px var(--display)">' + p.l + '</span><div><h4 style="margin:0">' + p.n + '</h4><small>' + p.m + '</small></div>' + open + '<a class="go" href="' + p.u + '" target="_blank" rel="noopener" aria-label="Open ' + p.n + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div><p style="margin:10px 0 8px">' + p.d + '</p>' + tagsHtml(p.t) + '</div>';
+          return '<div class="card"><div class="c-row">' + (p.k ? '<img src="' + icon(p) + '" alt="" width="42" height="42" style="border-radius:14px">' : '<span class="ti" style="background:' + p.c + ';color:#fff;font:800 16px var(--display)">' + p.l + '</span>') + '<div><h4 style="margin:0">' + p.n + '</h4><small>' + p.m + '</small></div>' + open + '<a class="go" href="' + p.u + '" target="_blank" rel="noopener" aria-label="Open ' + p.n + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div><p style="margin:10px 0 8px">' + p.d + '</p>' + tagsHtml(p.t) + '</div>';
         }).join('');
     },
     resume: function () { return '' +
-      '<div class="hero-app" style="background:linear-gradient(150deg,#2f54eb,#14246e)"><p style="font:500 11px var(--mono);letter-spacing:.08em">RESUME · ATS-FRIENDLY PDF</p><h3 style="margin-top:6px">K. Lokesh</h3><p>Android App Developer · Kotlin · Jetpack Compose</p></div>' +
+      '<div class="hero-app" style="background:linear-gradient(150deg,#2f54eb,#14246e)"><p style="font:500 11px var(--mono);letter-spacing:.08em">RESUME · ATS-FRIENDLY PDF</p><h3 style="margin-top:6px">K. Lokesh</h3><p>Android Developer · Kotlin · Java · MVVM</p></div>' +
       '<a class="btn btn-main" href="K-Lokesh-Android-Developer-Resume.pdf" download style="width:100%;justify-content:center;border:0;margin-bottom:10px">Download resume (PDF)</a>' +
       '<a class="btn" href="K-Lokesh-Resume.pdf" download style="width:100%;justify-content:center;margin-bottom:10px;background:#fff;border-color:#dfe3ee">Designed one-page PDF</a>' +
       '<a class="btn" href="resume.html" target="_blank" rel="noopener" style="width:100%;justify-content:center;margin-bottom:12px;background:#fff;border-color:#dfe3ee">View full resume</a>' +
-      '<div class="card"><h4>Summary</h4><p>2+ years designing and building mobile products. 20 apps published on Google Play in Kotlin, from utilities and document scanners to finance, health apps and games.</p></div>' +
-      '<div class="card"><h4>Highlights</h4><ul class="ul"><li>Android App Developer, AndroAI Tech</li><li>Founder, Apps By Lokesh</li><li>UI Designer, SAB IT Services</li><li>B.Tech CSE, PSCMR College · 2025</li></ul></div>';
+      '<div class="card"><h4>Summary</h4><p>1.5+ years designing, developing, testing and publishing native Android apps in Kotlin and Java. 20 apps published on Google Play and 50+ Android and web projects delivered.</p></div>' +
+      '<div class="card"><h4>Highlights</h4><ul class="ul"><li>Android App Developer, AndroAI Tech</li><li>UI Designer, SAB IT Services</li><li>B.Tech CSE, PSCMR College · 2025</li></ul></div>';
     },
     work: function () { return '<div class="tl">' +
-      '<div class="card"><div class="when">JUL 2026 – PRESENT</div><h4>Android App Developer</h4><div class="at">AndroAI Tech Pvt. Ltd.</div><ul class="ul"><li>Developed 5+ Android apps in Kotlin and XML</li><li>Built, tested and released apps on Google Play</li><li>Integrated REST APIs, Firebase and local databases</li></ul></div>' +
-      '<div class="card" style="--dot:#1d8a63"><div class="when">PRESENT</div><h4>Founder</h4><div class="at" style="color:#1d8a63">Apps By Lokesh</div><ul class="ul"><li>Android apps for startups and small businesses</li><li>End to end delivery, from requirements to release</li><li>Published 20 apps on Google Play</li><li>Weekly live “Build apps with AI” workshop, Telugu &amp; English</li></ul></div>' +
-      '<div class="card" style="--dot:#e8890c"><div class="when">JUN 2025 – JUN 2026</div><h4>UI Designer and Web Developer</h4><div class="at" style="color:#b86a00">SAB IT Services</div><ul class="ul"><li>Responsive web apps with HTML, CSS and JavaScript</li><li>Clean, usable UI layouts with the dev team</li></ul></div>' +
+      '<div class="card"><div class="when">JUL 2026 – PRESENT</div><h4>Android App Developer</h4><div class="at">AndroAI Tech Pvt. Ltd.</div><ul class="ul"><li>Native Android apps in Kotlin, Java and XML, published through Play Console</li><li>REST APIs, JSON, Firebase and local database storage</li><li>Push notifications and data management with Material Design interfaces</li><li>Bug fixing, enhancements and performance tuning across releases</li></ul></div>' +
+      '<div class="card" style="--dot:#e8890c"><div class="when">JUN 2025 – JUN 2026</div><h4>UI Designer and Web Developer</h4><div class="at" style="color:#b86a00">SAB IT Services</div><ul class="ul"><li>User-friendly interfaces and responsive layouts with HTML, CSS and JavaScript</li><li>Turned stakeholder requirements into UI improvements and fixed interface bugs</li></ul></div>' +
       '</div>';
     },
     skills: function () {
       function g(t, a) { return '<div class="card"><h4>' + t + '</h4><div class="tags">' + a.map(function (s) { return '<span>' + s + '</span>'; }).join('') + '</div></div>'; }
-      return g('Languages', ['Kotlin', 'Java', 'XML', 'PHP', 'JavaScript']) +
-        g('Android', ['Jetpack Compose', 'Android SDK', 'Android Studio', 'Material Design', 'Room', 'CameraX', 'Canvas']) +
-        g('Backend', ['Firebase', 'REST APIs', 'JSON', 'Local databases']) +
-        g('Release & monetization', ['Google Play Console', 'Google AdMob', 'Razorpay', 'Gradle', '.aab builds']) +
-        g('AI & tools', ['Gemini', 'ChatGPT', 'Claude', 'GitHub', 'VS Code', 'Godot', 'HTML / CSS']);
-    },
-    hire: function () { return '' +
-      '<div class="hero-app" style="background:linear-gradient(150deg,#1b1f29,#0a0c12)"><p style="color:#8fdcb5;font:500 11px var(--mono);letter-spacing:.08em">APPS BY LOKESH</p><h3 style="margin-top:6px">Need an Android app for your business?</h3><p style="margin-top:6px">Affordable Android apps for startups and small businesses, published on Google Play for you.</p></div>' +
-      '<div class="card"><h4 style="margin-bottom:12px">How it works</h4><div class="stepper"><div>Share your idea and requirements</div><div>Review the UI designs</div><div>I build the app in Kotlin</div><div>Launch on Google Play</div></div></div>' +
-      '<div class="card"><h4>Sunday Android AI Workshop</h4><p style="margin-bottom:10px">A weekly 2-hour live session (Telugu &amp; English) that teaches beginners to build, monetize and publish Android apps with AI.</p><a class="cp" href="https://appsbylokesh.vercel.app" target="_blank" rel="noopener" style="text-decoration:none;color:#10131a">appsbylokesh.vercel.app ↗</a></div>' +
-      '<button class="btn btn-main" data-launch="contact" style="width:100%;justify-content:center;border:0">Start a project</button>';
+      return g('Languages', ['Kotlin', 'Java', 'XML', 'JavaScript', 'PHP', 'HTML', 'CSS']) +
+        g('Android', ['Android SDK', 'Android Studio', 'Activity/Fragment Lifecycle', 'Material Design', 'Push Notifications', 'Google AdMob']) +
+        g('Architecture', ['MVVM', 'OOP', 'Modular Development']) +
+        g('Backend & data', ['REST APIs', 'JSON Parsing', 'Firebase', 'SQLite', 'MySQL', 'Offline Storage']) +
+        g('Quality', ['Unit Testing', 'Debugging', 'Multithreading', 'Performance', 'Error Handling']) +
+        g('Tools', ['Git', 'GitHub', 'Bitbucket', 'Gradle', 'VS Code', 'Google Play Console']) +
+        g('Other', ['UI/UX Design', 'Responsive Web Design', 'Requirements Gathering', 'Play Store Deployment']);
     },
     certs: function () { return '' +
       '<div class="lbl" style="margin-top:0">Internships</div>' +
       '<div class="card"><h4>Android Developer Intern</h4><p>S.S. Solutions · 2023</p></div>' +
-      '<div class="card"><h4>Artificial Intelligence Intern</h4><p>SkillDzire · 2024</p></div>' +
-      '<div class="card"><h4>Full Stack Development Intern</h4><p>Blackbucks · 2025</p></div>' +
+      '<div class="card"><h4>AI Intern</h4><p>SkillDzire · May – Jun 2024</p></div>' +
+      '<div class="card"><h4>Full Stack Development Intern</h4><p>Blackbucks · Oct 2024 – Feb 2025</p></div>' +
       '<div class="lbl">Certifications</div>' +
-      '<div class="card"><ul class="ul"><li>Android AI Course · AndroAI.io</li><li>Full Stack Python · Live Tech Software Training</li><li>AI Masterclass · Freedom with AI</li><li>Internet of Things for Engineers · NPTEL</li></ul></div>';
+      '<div class="card"><ul class="ul"><li>Android AI Development · AndroAI.io</li><li>Full Stack Python · Live Tech Software Training</li><li>AI Masterclass · Freedom with AI</li><li>Internet of Things for Engineers · NPTEL</li></ul></div>';
     },
     contact: function () {
       var go = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
@@ -603,16 +704,13 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
           (copy ? '<button class="cp" data-copy="' + copy + '">Copy</button>' : '') +
           '<a class="go" href="' + href + '"' + ext + ' aria-label="Open ' + lbl.toLowerCase() + '">' + go + '</a></div>';
       }
-      return '<div class="card"><h4>Let\'s build your next app</h4><p>Hiring for an Android role, or need an app built? Reach me directly.</p></div>' +
+      return '<div class="card"><h4>Let\'s talk</h4><p>Hiring for an Android Developer role? Reach me directly.</p></div>' +
         row('mail', '#e8edff', '#2f54eb', 'EMAIL', 'mailto:kancharlapallilokesh71@gmail.com', 'kancharlapallilokesh71@gmail.com') +
         row('phone', '#e3f6ec', '#136b45', 'PHONE', 'tel:+916281289228', '+91 6281289228', '+91 6281289228') +
         row('link', '#e8edff', '#0a66c2', 'LINKEDIN', 'https://www.linkedin.com/in/kancherlapallilokesh', 'kancherlapallilokesh') +
         row('code', '#eef1f8', '#10131a', 'GITHUB', 'https://github.com/kancherlapallilokesh', 'kancherlapallilokesh') +
-        row('play', '#fff1d6', '#b86a00', 'WEBSITE', 'https://lokeshapps.in', 'lokeshapps.in') +
+        row('play', '#fff1d6', '#b86a00', 'WEBSITE', 'https://lokesh-apps.vercel.app', 'lokesh-apps.vercel.app') +
         row('doc', '#e8edff', '#2f54eb', 'RESUME', 'K-Lokesh-Android-Developer-Resume.pdf', 'Download PDF') +
-        row('play', '#fff1d6', '#b86a00', 'YOUTUBE', 'https://www.youtube.com/@apps_by_lokesh', '@apps_by_lokesh') +
-        row('link', '#fde3ea', '#c2416a', 'INSTAGRAM', 'https://www.instagram.com/apps_by_lokesh/', '@apps_by_lokesh') +
-        row('rocket', '#e3f6ec', '#136b45', 'APPS BY LOKESH', 'https://appsbylokesh.vercel.app', 'appsbylokesh.vercel.app') +
         '<p style="font-size:12px;color:#6b7386;text-align:center;margin-top:4px">Based in Guntur, Andhra Pradesh</p>';
     }
   };
