@@ -1,0 +1,45 @@
+/* Premium motion layer. The page stays fully readable if premium.js does not run. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.sec, [id="phone"] { scroll-margin-top: 80px; }
+
+/* Scroll progress */
+.progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 90; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #a8c7fa, #8fdcb5, #9775fa); }
+
+/* Floating glass nav */
+.nav { position: fixed; left: 50%; top: 14px; z-index: 80; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(14,17,27,.68); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 18px 40px -18px rgba(0,0,0,.8); white-space: nowrap; translate: -50% -140%; opacity: 0; visibility: hidden; transition: translate .5s var(--ease), opacity .3s, visibility 0s .5s; }
+.nav.show { translate: -50% 0; opacity: 1; visibility: visible; transition: translate .5s var(--ease), opacity .3s; }
+.nav a { padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--muted); transition: color .25s, background .25s; }
+.nav a:hover, .nav a.on { color: var(--ink); background: rgba(255,255,255,.08); }
+.nav a.cta { background: var(--tone); color: #0b1a33; }
+@media (max-width: 420px) { .nav a { padding: 8px 9px; font-size: 12.5px; } .nav a.home { display: none; } }
+
+/* Headline */
+h1 .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+h1 .w > span { display: inline-block; }
+h1 .grad.w > span { background: linear-gradient(100deg, var(--tone), var(--tone2), #b9a6ff, var(--tone)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 9s linear infinite; }
+@keyframes sheen { to { background-position: -300% 0; } }
+
+/* Skill ribbon */
+.ribbon { position: relative; z-index: 1; overflow: hidden; padding: 26px 0; margin-top: 24px; border-block: 1px solid var(--line); background: rgba(14,17,27,.45); }
+.ribbon div { display: flex; width: max-content; gap: 34px; font: 800 clamp(34px, 6vw, 72px)/1.1 var(--display); letter-spacing: -0.03em; white-space: nowrap; will-change: transform; }
+.ribbon span:nth-child(odd) { color: transparent; -webkit-text-stroke: 1.5px rgba(168,199,250,.45); }
+.ribbon span:nth-child(even) { color: rgba(238,241,247,.9); }
+
+/* Scroll reveals (uses `translate` and `scale`, so hover transforms still work) */
+.rv { opacity: 0; translate: 0 46px; scale: .97; }
+.rv.in { opacity: 1; translate: 0 0; scale: 1; transition: opacity .8s var(--ease) var(--d, 0s), translate .9s var(--ease) var(--d, 0s), scale .9s var(--ease) var(--d, 0s), transform .35s var(--ease), border-color .35s, box-shadow .35s; }
+
+/* Cursor spotlight */
+.spot { position: relative; }
+.spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4; opacity: 0; transition: opacity .35s; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(168,199,250,.14), transparent 60%); }
+.spot:hover::after { opacity: 1; }
+
+/* Button shine */
+.btn { position: relative; overflow: hidden; }
+.btn-main { box-shadow: 0 14px 34px -16px rgba(168,199,250,.9); }
+.btn-main::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); animation: shine 4.5s ease-in-out infinite; pointer-events: none; }
+@keyframes shine { 0%, 60% { left: -60%; } 100% { left: 160%; } }
+
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; translate: none; scale: none; } }
+@media print { .nav, .progress { display: none; } .rv { opacity: 1; translate: none; scale: none; } }
